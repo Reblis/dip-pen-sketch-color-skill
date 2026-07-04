@@ -61,14 +61,7 @@ Resolve the input in **Step 0**:
 
 ## Matched-pair mode (outline + color with IDENTICAL linework)
 
-When the user wants **both** a black-and-white version and a colored version that share the *exact same* ink lines, do NOT generate two from scratch — separate runs never match. Build the color **on top of** the finished outline:
-
-1. Run **dip-pen-sketch-outline** first → save e.g. `/tmp/<name>_dippen_outline.jpg`. This is final image #1.
-2. Get a fal URL for that outline image (Step 2) and run a second `fal-ai/nano-banana-2/edit` that ONLY adds color, using this **color-on-top prompt** (adapt the palette to the subject):
-   > This image is a finished rough black dip-pen ink line sketch. Add loose alcohol-MARKER coloring (Copic style) ON TOP of it. ABSOLUTELY CRITICAL: do NOT change, redraw, move, or clean up ANY of the existing black ink lines, hatching, stippling, or splatter — keep every single pen stroke exactly as it is, in the exact same positions. Only ADD color over the existing drawing: flat streaky marker fills that bleed slightly and messily outside the ink lines, visible marker strokes, patchy uneven coverage, a limited palette with natural skin tones [+ describe key garment colors]. Leave the blank white paper background untouched and white. The result must look like the SAME drawing, just with marker color laid over the identical ink linework.
-3. Download as `/tmp/<name>_dippen_colored_from_outline.jpg` → final image #2.
-
-Deliver the **two separate images**. (The dedicated **dip-pen-sketch-combo** skill automates this whole flow including background-matching.)
+When the user wants **both** a black-and-white version and a colored version that share the *exact same* ink lines, hand off to **dip-pen-sketch-combo** — do not build the pair here. `nano-banana-2` redraws its linework on every pass, so neither two independent generations nor "color on top of a finished outline" produces matching lines (the strokes drift and double — field-tested and rejected). The combo skill uses the one method that works: generate the colored sketch, then *derive* the outline from it, so the pair matches stroke-for-stroke by construction and both backgrounds are normalized to the same paper color.
 
 ## Notes
 
