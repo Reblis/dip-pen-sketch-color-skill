@@ -75,7 +75,7 @@ Resolve the input in **Step 0**:
 
 ## Matched-pair mode (outline + color with IDENTICAL linework)
 
-When the user wants **both** a black-and-white version and a colored version that share the *exact same* ink lines, hand off to **dip-pen-sketch-combo** — do not build the pair here. `nano-banana-2` redraws its linework on every pass, so neither two independent generations nor "color on top of a finished outline" produces matching lines (the strokes drift and double — field-tested and rejected). The combo skill uses the one method that works: generate the colored sketch, then *derive* the outline from it, so the pair matches stroke-for-stroke by construction and both backgrounds are normalized to the same paper color.
+When the user wants **both** a black-and-white version and a colored version that share the *exact same* ink lines, hand off to **dip-pen-sketch-combo** — do not build the pair here. `nano-banana-2` redraws its linework on every pass, so neither two independent generations nor "color on top of a finished outline" produces matching lines (the strokes drift and double — field-tested and rejected). The combo skill uses the one method that works: generate the colored sketch, then *derive* the outline from it, so the pair matches stroke-for-stroke by construction and both backgrounds are normalized to the same paper color. If they also want a **video of the drawing process**, use **dip-pen-sketch-animation** (same pair + MP4).
 
 ## Notes
 
